@@ -2,32 +2,31 @@ name: Dispatcher to Trigger Download
 
 on:
   workflow_dispatch:
-    inputs:
-      target_hour:
-        description: 'Target hour for monitoring (e.g. 15-22)'
-        required: false
-        default: ''
+
+permissions:
+  contents: read
 
 jobs:
   dispatcher:
     runs-on: ubuntu-latest
+    timeout-minutes: 80
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.15'
+          python-version: '3.13'
 
       - name: Install dependencies
         run: pip install requests pytz
 
-      - name: Run dispatcher script
+      - name: Run dispatcher
         run: python dispatcher.py
         env:
           GITHUB_TOKEN: ${{ secrets.REPO_DISPATCH_TOKEN }}
-          TARGET_REPO: ${{ github.repository }} #your-username/your-repo 
+          TARGET_REPO: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TARGET_HOUR: ${{ inputs.target_hour }}
