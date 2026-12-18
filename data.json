@@ -3,7 +3,12 @@
     "channel_id_n": "-1002666429190",
     "channel_id_s": "-1002590363008",
     "channel_id_h": "-1002432971995",
-    "channel_id_test": "-1002432971995",    
+    "channel_id_test": "-1002432971995",
+    "links": [
+        "https://campaign.showroom-live.com/nogizaka46_sr/",
+        "https://campaign.showroom-live.com/sakurazaka46_sr/",
+        "https://campaign.showroom-live.com/hinatazaka46_sr/"
+    ],
     "room_link_n": [
         "nekojita",
         "46_itouriria",
@@ -98,7 +103,5 @@
         "46_YAMASHITA_HARUKA",
         "46_WATANABE_RINA"
     ],
-    "room_link_test": [
-
-    ]
+    "room_link_test": []
 }
